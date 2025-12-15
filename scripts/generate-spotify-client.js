@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "fs/promises";
 
 import openapi from "../openapi.json" assert { type: 'json' };
+import { stringify } from "querystring";
 
 const targetDirectory = "src/lib/spotify/model";
 
@@ -37,12 +38,20 @@ function getGeneratedType(typeSchema) {
 
   // TO DO: Generate typescript code from schema
   switch (schemaType) {
-    case "number":
-    case "integer":
-    case "string":
-    case "boolean":
-    case "array":
-    case "object":
+    case "number": return "number"
+    case "integer": return "number"
+    case "string": return "string"
+    case "boolean": return "boolean"
+    case "array": return "array"
+    case "object": try { 
+                        if (typeSchema.properties){ 
+                          const newString = Object.keys(typeSchema.properties).map((key) => 
+                          `\n${key} :  ${getGeneratedType(typeSchema.properties[key])};\n`);
+                          return ("{"+ newString + "}")}
+                        else {return "object"}}
+                  catch (TypeError){
+                    return ""
+                  }
     default:
       return "";
   }
