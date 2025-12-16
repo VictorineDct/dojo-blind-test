@@ -1,3 +1,1 @@
-export type ChapterRestrictionObject = {
-reason :  string;
-};
+export type ChapterRestrictionObject = ;

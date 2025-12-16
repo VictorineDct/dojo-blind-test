@@ -1,5 +1,1 @@
-export type CopyrightObject = {
-text :  string;
-,
-type :  string;
-};
+export type CopyrightObject = ;

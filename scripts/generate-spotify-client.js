@@ -22,20 +22,28 @@ async function generateSpotifyClient() {
 function generateType(typeName, typeSchema) {  
   console.log(`Generating type ${typeName}...`);
 
-  const generatedCode = getGeneratedCode(typeName, typeSchema);
+  const generatedCode = getGeneratedCode(typeName, typeSchema,[]);
 
   writeFile(`${targetDirectory}/${typeName}.ts`, generatedCode);
 }
 
 function getGeneratedCode(typeName, typeSchema) {
-  const generatedType = getGeneratedType(typeSchema);
-
-  return `export type ${typeName} = ${generatedType};`;
+  const imports = new Set();
+  const generatedType = getGeneratedType(typeSchema,imports);
+  const importLines = [...imports]
+  // A COMPLETER
+  return (newString + `export type ${typeName} = ${generatedType};`);
 }
 
-function getGeneratedType(typeSchema) {
+function getGeneratedType(typeSchema,imports) {
+  if (typeSchema.$ref){
+    const refTypeName = "";
+  }
   const schemaType = typeSchema.type;
-
+  if (typeSchema.$ref != undefined){
+    if (!imports.contains(typeSchema.key)){imports.push(typeSchema.key);}
+    return "";
+  }
   // TO DO: Generate typescript code from schema
   switch (schemaType) {
     case "number": return "number"
@@ -44,6 +52,9 @@ function getGeneratedType(typeSchema) {
     case "boolean": return "boolean"
     case "array": return "array"
     case "object": try { 
+                        for (const property in typeSchema.properties){
+                          getGenerated (property, imports)
+                        }
                         if (typeSchema.properties){ 
                           const newString = Object.keys(typeSchema.properties).map((key) => 
                           `\n${key} :  ${getGeneratedType(typeSchema.properties[key])};\n`);
@@ -56,5 +67,6 @@ function getGeneratedType(typeSchema) {
       return "";
   }
 }
+
 
 generateSpotifyClient();

@@ -1,3 +1,1 @@
-export type AlbumRestrictionObject = {
-reason :  string;
-};
+export type AlbumRestrictionObject = ;

@@ -1,5 +1,1 @@
-export type ErrorObject = {
-status :  number;
-,
-message :  string;
-};
+export type ErrorObject = ;

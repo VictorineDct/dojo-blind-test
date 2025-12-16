@@ -1,5 +1,1 @@
-export type QueueObject = {
-currently_playing :  ;
-,
-queue :  array;
-};
+export type QueueObject = ;

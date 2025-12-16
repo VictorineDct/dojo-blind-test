@@ -1,5 +1,1 @@
-export type SavedAlbumObject = {
-added_at :  string;
-,
-album :  ;
-};
+export type SavedAlbumObject = ;

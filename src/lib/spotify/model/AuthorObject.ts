@@ -1,3 +1,1 @@
-export type AuthorObject = {
-name :  string;
-};
+export type AuthorObject = ;

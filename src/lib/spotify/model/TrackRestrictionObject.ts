@@ -1,3 +1,1 @@
-export type TrackRestrictionObject = {
-reason :  string;
-};
+export type TrackRestrictionObject = ;

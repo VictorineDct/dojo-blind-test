@@ -1,5 +1,1 @@
-export type PlaylistTracksRefObject = {
-href :  string;
-,
-total :  number;
-};
+export type PlaylistTracksRefObject = ;

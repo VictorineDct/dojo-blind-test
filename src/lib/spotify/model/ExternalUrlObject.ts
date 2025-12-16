@@ -1,3 +1,1 @@
-export type ExternalUrlObject = {
-spotify :  string;
-};
+export type ExternalUrlObject = ;

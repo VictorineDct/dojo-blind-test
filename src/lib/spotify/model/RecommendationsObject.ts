@@ -1,5 +1,1 @@
-export type RecommendationsObject = {
-seeds :  array;
-,
-tracks :  array;
-};
+export type RecommendationsObject = ;

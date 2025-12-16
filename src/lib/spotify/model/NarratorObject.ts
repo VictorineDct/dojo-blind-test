@@ -1,3 +1,1 @@
-export type NarratorObject = {
-name :  string;
-};
+export type NarratorObject = ;

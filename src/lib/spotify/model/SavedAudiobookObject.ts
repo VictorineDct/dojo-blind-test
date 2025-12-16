@@ -1,5 +1,1 @@
-export type SavedAudiobookObject = {
-added_at :  string;
-,
-audiobook :  ;
-};
+export type SavedAudiobookObject = ;

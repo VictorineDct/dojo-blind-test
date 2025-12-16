@@ -1,5 +1,1 @@
-export type FollowersObject = {
-href :  string;
-,
-total :  number;
-};
+export type FollowersObject = ;

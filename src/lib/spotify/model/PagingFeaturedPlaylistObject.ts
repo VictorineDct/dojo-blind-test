@@ -1,5 +1,1 @@
-export type PagingFeaturedPlaylistObject = {
-message :  string;
-,
-playlists :  ;
-};
+export type PagingFeaturedPlaylistObject = ;

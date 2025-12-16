@@ -1,5 +1,1 @@
-export type CursorObject = {
-after :  string;
-,
-before :  string;
-};
+export type CursorObject = ;

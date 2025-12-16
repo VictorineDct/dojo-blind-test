@@ -1,3 +1,1 @@
-export type EpisodeRestrictionObject = {
-reason :  string;
-};
+export type EpisodeRestrictionObject = ;
